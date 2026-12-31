@@ -12,13 +12,14 @@
   --r: 14px;
   --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
   --serif: var(--font-serif), Georgia, serif;
-  --header: 92px;
+  --header: 106px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 98px; -webkit-text-size-adjust: 100%; }
 body { font-family: var(--font-sans), system-ui, sans-serif; font-size: 17px; line-height: 1.55; color: var(--text); background: var(--bg); overflow-x: clip; }
+main { overflow-x: clip; } /* content sliding in from the side must not widen the page */
 ul, ol { list-style: none; padding: 0; }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -53,24 +54,25 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.6rem); }
 .icon-btn:hover { background: rgb(27 61 34 / 0.1); }
 
 /* Logo */
-.logo { display: inline-flex; align-items: center; gap: 12px; color: var(--green); }
-.logo svg { width: 56px; height: auto; flex: none; }
+.logo { display: inline-flex; align-items: center; gap: 12px; }
+.logo img { width: 86px; height: auto; flex: none; border-radius: 15px; }
+.logo-full { display: block; width: 190px; height: auto; border-radius: 18px; }
 .logo-text { display: grid; color: var(--ink); line-height: 1; }
-.logo-text b { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.01em; }
-.logo-text > span { font-size: 1.28rem; font-weight: 600; margin-top: 2px; }
-.logo-text small { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; margin-top: 7px; white-space: nowrap; }
+.logo-text b { font-size: 2.05rem; font-weight: 700; letter-spacing: -0.01em; }
+.logo-text > span { font-size: 1.48rem; font-weight: 600; margin-top: 2px; }
+.logo-text small { font-size: 0.76rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; margin-top: 7px; white-space: nowrap; }
 
 /* Header */
 .header { position: sticky; top: 0; z-index: 20; background: var(--bg); transition: box-shadow 0.3s; }
 .header.is-scrolled { box-shadow: 0 1px 0 var(--line), 0 10px 30px rgb(40 30 10 / 0.06); }
 .header-in { display: flex; align-items: center; gap: 24px; height: var(--header); transition: height 0.3s var(--ease); }
-.is-scrolled .header-in { height: 74px; }
-.header .logo svg { transition: width 0.3s var(--ease); }
-.is-scrolled .logo svg { width: 48px; }
+.is-scrolled .header-in { height: 88px; }
+.header .logo img { transition: width 0.3s var(--ease); }
+.is-scrolled .logo img { width: 74px; }
 .nav { margin-left: auto; }
 .nav > ul { display: flex; gap: clamp(14px, 1.7vw, 26px); }
 .nav > ul > li { position: relative; }
-.nav > ul > li > a { display: flex; align-items: center; gap: 4px; padding: 12px 0; font-size: 0.97rem; font-weight: 500; color: var(--ink); white-space: nowrap; background: linear-gradient(var(--green), var(--green)) 0 calc(100% - 8px) / 0 2px no-repeat; transition: background-size 0.3s var(--ease), color 0.2s; }
+.nav > ul > li > a { display: flex; align-items: center; gap: 4px; padding: 12px 0; font-size: 1.02rem; font-weight: 500; color: var(--ink); white-space: nowrap; background: linear-gradient(var(--green), var(--green)) 0 calc(100% - 8px) / 0 2px no-repeat; transition: background-size 0.3s var(--ease), color 0.2s; }
 .nav > ul > li > a:is(:hover, [aria-current]) { color: var(--green); background-size: 100% 2px; }
 .nav svg { transition: transform 0.25s; }
 .nav li:hover > a svg { transform: rotate(180deg); }
@@ -327,7 +329,7 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 1120px) {
   .menu-btn { display: grid; }
   .header-cta { margin-left: auto; }
-  .nav { position: absolute; inset: 100% 0 auto; margin: 0; max-height: calc(100dvh - 74px); overflow-y: auto; background: var(--bg); border-top: 1px solid var(--line); box-shadow: 0 20px 30px rgb(40 30 10 / 0.1); padding: 12px 24px 24px; visibility: hidden; opacity: 0; transform: translateY(-10px); transition: opacity 0.2s, transform 0.3s var(--ease), visibility 0.2s; }
+  .nav { position: absolute; inset: 100% 0 auto; margin: 0; max-height: calc(100dvh - 88px); overflow-y: auto; background: var(--bg); border-top: 1px solid var(--line); box-shadow: 0 20px 30px rgb(40 30 10 / 0.1); padding: 12px 24px 24px; visibility: hidden; opacity: 0; transform: translateY(-10px); transition: opacity 0.2s, transform 0.3s var(--ease), visibility 0.2s; }
   .nav.is-open { visibility: visible; opacity: 1; transform: none; }
   .nav > ul { display: grid; gap: 0; }
   .nav > ul > li { border-bottom: 1px solid var(--line); }
@@ -380,17 +382,19 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 
 @media (max-width: 600px) {
-  :root { --header: 76px; }
+  :root { --header: 84px; }
   body { font-size: 16px; }
   .wrap { width: calc(100% - 32px); }
-  .logo svg { width: 44px; }
-  .is-scrolled .logo svg { width: 44px; }
+  .logo { gap: 9px; }
+  .logo img, .is-scrolled .logo img { width: 62px; border-radius: 11px; }
+  .logo-full { width: 170px; }
   .logo-text b { font-size: 1.4rem; }
   .logo-text > span { font-size: 1.05rem; }
   .logo-text small { font-size: 0.56rem; margin-top: 5px; }
   .header-in { gap: 8px; }
-  .is-scrolled .header-in { height: 70px; }
-  .header-cta { min-height: 44px; padding-inline: 14px; font-size: 0.92rem; }
+  .is-scrolled .header-in { height: 78px; }
+  .header-cta { min-height: 44px; padding-inline: 10px; font-size: 0.9rem; }
+  .menu-btn { flex: none; }
   .header-cta svg { display: none; }
   .hero-tags { font-size: 0.66rem; letter-spacing: 0.02em; }
   .hero-tags, .cta-tags { --gap: 9px; }
@@ -432,14 +436,31 @@ html:has(dialog[open]) { overflow: hidden; }
   .contact-actions .btn { flex: 1 1 100%; }
 }
 
+/* Narrow phones: the logo, button and menu icon only just fit side by side. */
+@media (max-width: 385px) {
+  .logo { gap: 8px; }
+  .logo img, .is-scrolled .logo img { width: 56px; }
+  .header-in { gap: 5px; }
+  .header-cta { padding-inline: 8px; font-size: 0.84rem; }
+}
+
 /* Very small phones: the quote button stays available in the page and footer sections. */
 @media (max-width: 350px) {
   .header-cta { display: none; }
   .menu-btn { margin-left: auto; }
 }
 
-/* Small laptops: four narrow cards, so the label and button need tighter spacing. */
+/* Small laptops: the full menu and four cards per row both need tighter spacing. */
 @media (min-width: 1121px) and (max-width: 1240px) {
+  .header-in { gap: 16px; }
+  .header .logo { gap: 9px; }
+  .header .logo img { width: 66px; }
+  .header .logo-text b { font-size: 1.75rem; }
+  .header .logo-text > span { font-size: 1.28rem; }
+  .header .logo-text small { font-size: 0.66rem; }
+  .nav > ul { gap: 13px; }
+  .nav > ul > li > a { font-size: 0.95rem; }
+  .header-cta { padding-inline: 14px; font-size: 0.95rem; }
   .offer-bar { gap: 8px; padding-inline: 11px; }
   .offer-bar > svg { width: 26px; height: 26px; }
   .offer-bar b { font-size: 1rem; }

@@ -1,12 +1,13 @@
+import Image from "next/image";
+import { site } from "@/lib/site";
+import fullLogo from "@images/logo-full.png";
+import mark from "@images/logo-mark.png";
+
+/** Emblem with the name beside it, so the name stays readable at navbar size. */
 export default function Logo() {
   return (
     <span className="logo">
-      <svg viewBox="0 0 60 56" fill="none" stroke="currentColor" strokeWidth="4" aria-hidden="true">
-        <path d="M54 21 29 3 3 25v28h50V31" />
-        <path d="M44 31h13M28 25v28" />
-        <path d="M35 44l10-2" strokeWidth="3.4" />
-        <circle cx="20" cy="44" r="2" fill="currentColor" stroke="none" />
-      </svg>
+      <Image src={mark} alt="" loading="eager" sizes="72px" />
       <span className="logo-text">
         <b>Hanana</b>
         <span>Interior Hub</span>
@@ -14,4 +15,9 @@ export default function Logo() {
       </span>
     </span>
   );
+}
+
+/** The complete logo as supplied, for places with enough room. */
+export function FullLogo() {
+  return <Image className="logo-full" src={fullLogo} alt={`${site.name}, Factory & Fixing`} sizes="200px" />;
 }

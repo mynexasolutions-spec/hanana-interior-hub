@@ -2,14 +2,14 @@ import Link from "next/link";
 import { nav, site } from "@/lib/site";
 import BrandIcon, { type Brand } from "./BrandIcons";
 import ContactDetails from "./ContactDetails";
-import Logo from "./Logo";
+import { FullLogo } from "./Logo";
 
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="wrap footer-in">
         <div className="footer-logo">
-          <Logo />
+          <FullLogo />
         </div>
         <div>
           <h3>Contact Us</h3>
