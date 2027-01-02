@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState, type CSSProperties } from "react";
@@ -37,14 +37,23 @@ export default function Gallery({ preview = false }: { preview?: boolean }) {
             type="button"
             className="shot"
             style={{ "--delay": `${(i % PREVIEW) * 60}ms` } as CSSProperties}
-            aria-label={`Open photo: ${p.title}`}
+            aria-label={p.image ? `Open photo: ${p.title}` : `Play video: ${p.title}`}
             onClick={() => {
               setActive(i);
               dialog.current?.showModal();
             }}
           >
-            <Image src={p.image} alt="" fill placeholder="blur" sizes="(max-width: 700px) 50vw, 33vw" />
-            <span>{p.title}</span>
+            {p.image ? (
+              <Image src={p.image} alt="" fill placeholder="blur" sizes="(max-width: 700px) 50vw, 33vw" />
+            ) : (
+              <>
+                <video src={`${p.video}#t=${p.t ?? 0.1}`} muted playsInline preload="metadata" />
+                <span className="shot-play" aria-hidden="true">
+                  <Play size={20} fill="currentColor" />
+                </span>
+              </>
+            )}
+            <span className="shot-title">{p.title}</span>
           </button>
         ))}
       </div>
@@ -59,6 +68,7 @@ export default function Gallery({ preview = false }: { preview?: boolean }) {
         ref={dialog}
         className="lightbox"
         aria-label={current.title}
+        onClose={() => dialog.current?.querySelector("video")?.pause()}
         onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") step(1);
@@ -66,13 +76,17 @@ export default function Gallery({ preview = false }: { preview?: boolean }) {
         }}
       >
         <figure>
-          <Image key={current.title} src={current.image} alt={current.title} placeholder="blur" sizes="(max-width: 1100px) 94vw, 1050px" />
+          {current.image ? (
+            <Image key={current.title} src={current.image} alt={current.title} placeholder="blur" sizes="(max-width: 1100px) 94vw, 1050px" />
+          ) : (
+            <video key={current.title} src={current.video} controls autoPlay playsInline />
+          )}
           <figcaption>
-            <button type="button" className="icon-btn" aria-label="Previous photo" onClick={() => step(-1)}>
+            <button type="button" className="icon-btn" aria-label="Previous item" onClick={() => step(-1)}>
               <ChevronLeft />
             </button>
             {current.title}
-            <button type="button" className="icon-btn" aria-label="Next photo" onClick={() => step(1)}>
+            <button type="button" className="icon-btn" aria-label="Next item" onClick={() => step(1)}>
               <ChevronRight />
             </button>
           </figcaption>
